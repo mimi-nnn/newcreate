@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>青い鳥とお菓子の森</title>
+
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js">\</script>
+</head>
+
+<body style="margin:0;">
+
+<a-scene
+  background="color: #DDF5FF"
+  fog="type: linear; color: #DDF5FF; near: 8; far: 26">
+
+  <!-- ===================== -->
+  <!-- 光と空 -->
+  <!-- ===================== -->
+
+  <a-light
+    type="ambient"
+    intensity="0.9">
+  </a-light>
+
+  <a-light
+    type="directional"
+    position="-5 10 5"
+    intensity="1">
+  </a-light>
+
+  <a-sky color="#DDF5FF"></a-sky>
+
+
+  <!-- ===================== -->
+  <!-- 地面 -->
+  <!-- ===================== -->
+
+  <a-plane
+    position="0 -0.05 -15"
+    rotation="-90 0 0"
+    width="100"
+    height="100"
+    color="#A5D6A7">
+  </a-plane>
+
+  <!-- 森の小道 -->
+
+  <a-plane
+    position="0 0 -12"
+    rotation="-90 0 0"
+    width="3"
+    height="35"
+    color="#E6C9A8">
+  </a-plane>
+
+
+  <!-- ===================== -->
+  <!-- 森 -->
+  <!-- ===================== -->
+
+  <a-entity id="forest"></a-entity>
+
+
+  <!-- ===================== -->
+  <!-- 青い鳥 -->
+  <!-- ===================== -->
+
+  <a-entity
+    id="bird"
+    position="0 2 -3"
+
+    animation__fly="
+      property: position;
+      from: 0 2 -3;
+      to: 0 2.5 -19;
+      dur: 15000;
+      easing: linear;
+    ">
+
+    <!-- 体 -->
+    <a-sphere
+      radius="0.35"
+      scale="1 0.8 1.3"
+      color="#29B6F6">
+    </a-sphere>
+
+    <!-- 頭 -->
+    <a-sphere
+      position="0 0.2 -0.3"
+      radius="0.25"
+      color="#03A9F4">
+    </a-sphere>
+
+    <!-- 目 -->
+    <a-sphere
+      position="-0.17 0.25 -0.48"
+      radius="0.045"
+      color="#222222">
+    </a-sphere>
+
+    <a-sphere
+      position="0.17 0.25 -0.48"
+      radius="0.045"
+      color="#222222">
+    </a-sphere>
+
+    <!-- くちばし -->
+    <a-cone
+      position="0 0.15 -0.6"
+      rotation="-90 0 0"
+      radius-bottom="0.1"
+      height="0.25"
+      color="#FFB300">
+    </a-cone>
+
+    <!-- 左の羽 -->
+    <a-entity
+      position="-0.3 0 0"
+
+      animation="
+        property: rotation;
+        from: 0 0 -20;
+        to: 0 0 40;
+        dur: 350;
+        dir: alternate;
+        loop: true;
+      ">
+
+      <a-sphere
+        position="-0.25 0 0"
+        scale="0.7 0.12 0.3"
+        color="#0288D1">
+      </a-sphere>
+
+    </a-entity>
+
+    <!-- 右の羽 -->
+    <a-entity
+      position="0.3 0 0"
+
+      animation="
+        property: rotation;
+        from: 0 0 20;
+        to: 0 0 -40;
+        dur: 350;
+        dir: alternate;
+        loop: true;
+      ">
+
+      <a-sphere
+        position="0.25 0 0"
+        scale="0.7 0.12 0.3"
+        color="#0288D1">
+      </a-sphere>
+
+    </a-entity>
+
+    <!-- 尾羽 -->
+    <a-cone
+      position="0 0 0.5"
+      rotation="90 0 0"
+      radius-bottom="0.2"
+      height="0.6"
+      color="#0288D1">
+    </a-cone>
+
+  </a-entity>
+
+
+  <!-- ===================== -->
+  <!-- お菓子の家 -->
+  <!-- ===================== -->
+
+  <a-entity
+    id="house"
+    position="0 0 -25">
+
+    <!-- 家の本体 -->
+    <a-box
+      position="0 1.5 0"
+      width="4"
+      height="3"
+      depth="3"
+      color="#D9A066">
+    </a-box>
+
+    <!-- 左屋根 -->
+    <a-box
+      position="-1.05 3.5 0"
+      rotation="0 0 35"
+      width="2.8"
+      height="0.25"
+      depth="3.5"
+      color="#FF80AB">
+    </a-box>
+
+    <!-- 右屋根 -->
+    <a-box
+      position="1.05 3.5 0"
+      rotation="0 0 -35"
+      width="2.8"
+      height="0.25"
+      depth="3.5"
+      color="#FF80AB">
+    </a-box>
+
+    <!-- チョコレートのドア -->
+    <a-box
+      position="0 0.9 1.55"
+      width="1"
+      height="1.8"
+      depth="0.1"
+      color="#6D3B25">
+    </a-box>
+
+    <!-- ドアノブ -->
+    <a-sphere
+      position="0.3 0.9 1.65"
+      radius="0.08"
+      color="#FFD54F">
+    </a-sphere>
+
+    <!-- 左の窓 -->
+    <a-box
+      position="-1.3 1.8 1.55"
+      width="0.7"
+      height="0.7"
+      depth="0.1"
+      color="#FFF59D">
+    </a-box>
+
+    <!-- 右の窓 -->
+    <a-box
+      position="1.3 1.8 1.55"
+      width="0.7"
+      height="0.7"
+      depth="0.1"
+      color="#FFF59D">
+    </a-box>
+
+    <!-- 屋根のキャンディー -->
+    <a-sphere
+      position="-1.4 4.1 0"
+      radius="0.3"
+      color="#FF4081">
+    </a-sphere>
+
+    <a-sphere
+      position="0 4.5 0"
+      radius="0.3"
+      color="#FFF176">
+    </a-sphere>
+
+    <a-sphere
+      position="1.4 4.1 0"
+      radius="0.3"
+      color="#80DEEA">
+    </a-sphere>
+
+    <!-- 家をクリックするための透明な箱 -->
+    <a-box
+      id="houseClick"
+      class="clickable"
+
+      position="0 2 0"
+      width="4.5"
+      height="4.5"
+      depth="3.6"
+
+      material="
+        color: white;
+        transparent: true;
+        opacity: 0.001;
+        depthWrite: false;
+      ">
+    </a-box>
+
+  </a-entity>
+
+
+  <!-- ===================== -->
+  <!-- お菓子の出現場所 -->
+  <!-- ===================== -->
+
+  <a-entity
+    id="sweets"
+    position="0 0 -25">
+  </a-entity>
+
+
+  <!-- ===================== -->
+  <!-- カメラ -->
+  <!-- ===================== -->
+
+  <a-entity
+    id="camera"
+
+    camera
+    look-controls
+    wasd-controls="enabled: false"
+
+    position="0 1.8 3"
+
+    cursor="rayOrigin: mouse"
+    raycaster="objects: .clickable"
+
+    animation__walk="
+      property: position;
+      from: 0 1.8 3;
+      to: 0 1.8 -14;
+      dur: 15000;
+      easing: linear;
+    ">
+  </a-entity>
+
+</a-scene>
+
+
+<script>
+
+// ==========================
+// 森の木を生成
+// ==========================
+
+const forest = document.querySelector("#forest");
+
+// 左右に木を配置
+for (let i = 0; i < 12; i++) {
+
+  const z = -2 - i * 1.8;
+
+  createTree(-3.2, z);
+  createTree(3.2, z);
+
+}
+
+
+// 木を作る関数
+function createTree(x, z) {
+
+  const tree = document.createElement("a-entity");
+
+  tree.setAttribute("position", `${x} 0 ${z}`);
+
+  // 幹
+  const trunk = document.createElement("a-cylinder");
+
+  trunk.setAttribute("position", "0 1 0");
+  trunk.setAttribute("radius", "0.25");
+  trunk.setAttribute("height", "2");
+  trunk.setAttribute("color", "#8D6E63");
+
+  tree.appendChild(trunk);
+
+
+  // 下の葉
+  const leaves1 = document.createElement("a-cone");
+
+  leaves1.setAttribute("position", "0 2.5 0");
+  leaves1.setAttribute("radius-bottom", "1.5");
+  leaves1.setAttribute("height", "2.5");
+  leaves1.setAttribute("color", "#66BB6A");
+
+  tree.appendChild(leaves1);
+
+
+  // 上の葉
+  const leaves2 = document.createElement("a-cone");
+
+  leaves2.setAttribute("position", "0 3.6 0");
+  leaves2.setAttribute("radius-bottom", "1.1");
+  leaves2.setAttribute("height", "2");
+  leaves2.setAttribute("color", "#43A047");
+
+  tree.appendChild(leaves2);
+
+  forest.appendChild(tree);
+
+}
+
+
+// ==========================
+// お菓子の家をクリック
+// ==========================
+
+const house = document.querySelector("#houseClick");
+
+const sweets = document.querySelector("#sweets");
+
+house.addEventListener("click", function() {
+
+  // キャンディー
+  createSweet("candy", "#FF4081", -3, 4, 2);
+  createSweet("candy", "#80DEEA", 3, 4.5, 2);
+
+  // クッキー
+  createSweet("cookie", "#C68E55", -2, 3.5, 3);
+  createSweet("cookie", "#D7A86E", 2, 3.5, 3);
+
+  // チョコレート
+  createSweet("chocolate", "#5D4037", -1, 5, 2);
+  createSweet("chocolate", "#795548", 1, 5, 2);
+
+});
+
+
+// ==========================
+// お菓子を生成
+// ==========================
+
+function createSweet(type, color, x, y, z) {
+
+  const sweet = document.createElement("a-entity");
+
+  sweet.setAttribute("position", "0 2 2");
+
+
+  // キャンディー
+  if (type === "candy") {
+
+    const ball = document.createElement("a-sphere");
+
+    ball.setAttribute("radius", "0.35");
+    ball.setAttribute("color", color);
+
+    sweet.appendChild(ball);
+
+
+    // 包み紙
+    const left = document.createElement("a-cone");
+
+    left.setAttribute("position", "-0.45 0 0");
+    left.setAttribute("rotation", "0 0 90");
+    left.setAttribute("radius-bottom", "0.22");
+    left.setAttribute("height", "0.35");
+    left.setAttribute("color", "#FFFFFF");
+
+    sweet.appendChild(left);
+
+
+    const right = document.createElement("a-cone");
+
+    right.setAttribute("position", "0.45 0 0");
+    right.setAttribute("rotation", "0 0 -90");
+    right.setAttribute("radius-bottom", "0.22");
+    right.setAttribute("height", "0.35");
+    right.setAttribute("color", "#FFFFFF");
+
+    sweet.appendChild(right);
+
+  }
+
+
+  // クッキー
+  else if (type === "cookie") {
+
+    const cookie = document.createElement("a-cylinder");
+
+    cookie.setAttribute("radius", "0.4");
+    cookie.setAttribute("height", "0.12");
+    cookie.setAttribute("rotation", "90 0 0");
+    cookie.setAttribute("color", color);
+
+    sweet.appendChild(cookie);
+
+
+    // チョコチップ
+    for (let i = 0; i < 6; i++) {
+
+      const chip = document.createElement("a-sphere");
+
+      chip.setAttribute("radius", "0.06");
+      chip.setAttribute("color", "#5D4037");
+
+      const cx = Math.random() * 0.5 - 0.25;
+      const cy = Math.random() * 0.5 - 0.25;
+
+      chip.setAttribute(
+        "position",
+        `${cx} ${cy} 0.09`
+      );
+
+      sweet.appendChild(chip);
+
+    }
+
+  }
+
+
+  // チョコレート
+  else if (type === "chocolate") {
+
+    const chocolate = document.createElement("a-box");
+
+    chocolate.setAttribute("width", "0.8");
+    chocolate.setAttribute("height", "0.6");
+    chocolate.setAttribute("depth", "0.2");
+    chocolate.setAttribute("color", color);
+
+    sweet.appendChild(chocolate);
+
+  }
+
+
+  sweets.appendChild(sweet);
+
+
+  // 飛び出すアニメーション
+  sweet.setAttribute("animation__fly", {
+
+    property: "position",
+    from: "0 2 2",
+    to: `${x} ${y} ${z}`,
+    dur: 2200,
+    easing: "easeOutCubic"
+
+  });
+
+
+  // 回転アニメーション
+  sweet.setAttribute("animation__rotate", {
+
+    property: "rotation",
+    from: "0 0 0",
+    to: "360 360 360",
+    dur: 2200
+
+  });
+
+
+  // 大きくなるアニメーション
+  sweet.setAttribute("animation__scale", {
+
+    property: "scale",
+    from: "0.1 0.1 0.1",
+    to: "1 1 1",
+    dur: 800
+
+  });
+
+
+  // 3秒後に消す
+  setTimeout(function() {
+
+    sweet.remove();
+
+  }, 3000);
+
+}
+
+</script>
+
+</body>
+</html>
